@@ -1,0 +1,23 @@
+name: Generar voz
+on:
+  push:
+    branches: [main]
+    paths: ["guiones/*.json"]
+permissions:
+  contents: write
+concurrency: voz
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 generar_voz.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: always()
+        run: |
+          git config user.name "voz-bot"
+          git config user.email "voz-bot@users.noreply.github.com"
+          git add voz
+          git diff --cached --quiet || { git commit -m "Voz generada"; git pull --rebase; git push; }
