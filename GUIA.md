@@ -7,14 +7,14 @@ Vídeo vertical de 35 a 55 s con el **consejo** que informaticajulian.com public
 - Entre 90 y 130 palabras, en frases cortas. Estructura: situación cómica reconocible, el problema, los pasos (máximo 3 o 4), el «ojo» si lo hay, remate y «Más trucos, en informática julián punto com.»
 - Humor como el de la web: comparaciones con la vida diaria e ironía suave. Nunca reírse del lector ni de víctimas de un timo. Sin clickbait.
 - **Idea y situación distintas cada día.** Mira `guiones/` y no repitas chiste, escenario principal ni arranque de los últimos 7.
-- Escribe siglas y nombres como suenan si pueden leerse mal. Evita palabras que se confundan al oído.
+- Escribe siglas y nombres como suenan si pueden leerse mal. Evita palabras que se confundan al oído. No uses «trastero» ni «todo entra» (se oyen «trasero» y «hembra»).
 
 ## 2. Voz
 Crea `guiones/AAAA-MM-DD-tema.json`, haz commit y push a `main`:
 ```json
 {"voz": "VER voz.json", "estilo": "VER voz.json", "frases": ["párrafo 1", "párrafo 2"]}
 ```
-GitHub Actions deja `voz/<mismo nombre>.wav` (o `.error.txt`). Haz `git pull` cada 30 s, hasta 20 min. **Nunca uses otra voz.**
+GitHub Actions deja `voz/<mismo nombre>.wav` (o `.error.txt`). Haz `git pull` cada 30 s, hasta 20 min. **Nunca uses otra voz.** El límite gratuito ronda las 10 peticiones al día: gasta 1 o 2.
 
 ## 3. Tiempos
 `pip install --break-system-packages skia-python soundfile "sherpa-onnx<2" pillow` y `python motor/tramos.py voz/X.wav`.
