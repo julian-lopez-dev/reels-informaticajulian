@@ -1,9 +1,0 @@
-{
- "formato": "AQ",
- "longitud_normal": true,
- "tiene_espacios": false,
- "modelos": "ok",
- "voces": "ok",
- "voz_Hali": "ok",
- "voz_Kore": "ok"
-}
