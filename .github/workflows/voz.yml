@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths: ["guiones/*.json"]
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency: voz

@@ -1,7 +1,8 @@
 """Lee guiones/*.json {"voz","estilo","frases":[...]} y crea voz/<nombre>.wav. La clave solo viaja en la cabecera."""
 import base64, json, os, pathlib, time, urllib.error, urllib.request
 API = os.environ.get("API_BASE", "https://generativelanguage.googleapis.com/v1beta")
-KEY = os.environ["GEMINI_API_KEY"]
+KEY = os.environ["GEMINI_API_KEY"].strip().strip("\"'").strip()
+if "=" in KEY[:20]: KEY = KEY.split("=", 1)[1].strip().strip("\"'")
 
 def pedir(ruta, cuerpo=None):
     r = urllib.request.Request(API + ruta, data=json.dumps(cuerpo).encode() if cuerpo else None,
