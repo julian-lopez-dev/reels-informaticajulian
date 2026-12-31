@@ -1,0 +1,17 @@
+Error 401: {
+  "error": {
+    "code": 401,
+    "message": "API key not valid. Please pass a valid API key.",
+    "status": "UNAUTHENTICATED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "ACCESS_TOKEN_TYPE_UNSUPPORTED",
+        "metadata": {
+          "service": "generativelanguage.googleapis.com",
+          "method": "google.learning.gemini.api.interactions.v1beta.VoicesHttpService.ListVoicesHttp"
+        }
+      }
+    ]
+  }
+}
