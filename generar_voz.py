@@ -31,6 +31,13 @@ def main():
         d = json.loads(g.read_text("utf-8")); sal, err = voz / f"{g.stem}.wav", voz / f"{g.stem}.error.txt"
         if sal.exists(): continue
         try:
+            if d.get("diagnostico"):
+                res = {"formato": "AIza" if KEY.startswith("AIza") else "AQ" if KEY.startswith("AQ.") else "otro", "longitud_normal": 35 <= len(KEY) <= 120, "tiene_espacios": any(c.isspace() for c in KEY)}
+                cuerpo = lambda v: {"model": "gemini-3.8-flash-tts", "input": [{"type": "user_input", "content": [{"type": "text", "text": "Hola, esto es una prueba."}]}], "response_format": {"type": "audio", "mime_type": "audio/wav", "sample_rate": 24000}, "generation_config": {"speech_config": [{"voice": v}]}}
+                for n, ruta, c in [("modelos", "/models?pageSize=5", None), ("voces", "/voices?pageSize=5", None), ("voz_Hali", "/interactions", cuerpo("Hali")), ("voz_Kore", "/interactions", cuerpo("Kore"))]:
+                    try: r = pedir(ruta, c); res[n] = "ok" if c is None or audio(r) else "sin audio: " + json.dumps(r)[:300]
+                    except SystemExit as e: res[n] = str(e).replace(KEY, "***")[:450]
+                (voz / f"{g.stem}.txt").write_text(json.dumps(res, ensure_ascii=False, indent=1)); g.unlink(); continue
             if d.get("listar_voces"):
                 (voz / "voces.json").write_text(json.dumps(pedir("/voices?pageSize=1000"), ensure_ascii=False)); continue
             r = pedir("/interactions", {"model": d.get("modelo", "gemini-3.8-flash-tts"),
