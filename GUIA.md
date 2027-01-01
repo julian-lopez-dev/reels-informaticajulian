@@ -36,6 +36,6 @@ Fuera del repositorio, crea `video.py`: `sys.path.insert(0,".../motor")`, `impor
 
 ## 5. Publicar
 1. Copia el MP4 y el JPG a `reels/AAAA-MM-DD-tema.*`, commit y push. Borra de `reels/` los vídeos de más de 7 días.
-2. Metricool: `createScheduledPost`, marca 9458081 (@julian.soporte), 21:00 Europe/Madrid, tipo REEL, `showReelOnFeed` true, `isAiGenerated` true, con `media` y `videoThumbnailUrl` en `https://raw.githubusercontent.com/julian-lopez-dev/reels-informaticajulian/main/reels/...`.
+2. Metricool: `createScheduledPost`, marca 9458081, 21:00 Europe/Madrid, **una sola publicación para Instagram (@julian.soporte) y TikTok**: `providers` `instagram` y `tiktok`; `instagramData` con tipo REEL, `showReelOnFeed` true e `isAiGenerated` true; `tiktokData` con `privacyOption` `PUBLIC_TO_EVERYONE` e `isAigc` true. Con `media` y `videoThumbnailUrl` en `https://raw.githubusercontent.com/julian-lopez-dev/reels-informaticajulian/main/reels/...`.
 3. Antes, mira `getScheduledPosts` de hoy: si ya hay un Reel a las 21:00, no programes otro.
 4. Texto: gancho, pasos en una o dos frases, enlace en el perfil, una pregunta y de 3 a 5 hashtags. Sin emojis.
